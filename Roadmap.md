@@ -59,15 +59,31 @@ every gap is reported rather than faked. This page is the current boundary.
   real node properties, with alternates, OPSEC, event IDs and explicit warnings.
 - **Web UI** — dependency-free canvas force graph, node inspector, per-edge abuse panel,
   search, and the token-gated write API.
+- **Attack-path analytics** — fourteen canned, documented queries (Kerberoastable,
+  AS-REP roastable, DCSync, LAPS, delegation, AdminTo, high-value, adminCount, owned…)
+  at `GET /api/v1/analytics` and an **Attack Paths** UI view. Each result lists the
+  property/relationship that matched and flags when the data it needs was never collected.
 - **Hardening** — plaintext-LDAP refusal, memory-only TTL credentials with zeroing, TLS
   1.2+ for AD writes, bearer-token auth (constant-time), per-action approval on password
   changes, security headers, rate limiting, pagination, strict ingest, and a redacting
   audit log.
+- **Start→Target path highlighting** — a breadth-first search between a start and target
+  returns up to *max paths* distinct shortest routes, shown in a collapsible **Path
+  Explorer** panel beside the canvas with per-route colours, green START / red TARGET
+  markers, per-route focus, reverse search and JSON export. The search is read-only and
+  never mutates the graph; the UI states when a limit truncated the result.
+- **Domain-scoped ingestion & scoped deletion** — an import can be constrained to one
+  domain (objects that declare another domain are refused, never mixed), is tracked as a
+  **batch**, and can be deleted by batch or by domain through a preview-and-confirm
+  workflow. The server re-validates the preview, preserves records another import shares,
+  and reports exactly what it removed. Scoped deletion needs a provenance-tracking store
+  (the in-memory store does).
 
 ## In progress / next
 
 | Item | Notes |
 |---|---|
+| **Provenance on Neo4j** | Scoped deletion on the Neo4j backend needs batch/domain tags plus a migration; until then the API refuses scoped deletion there with a clear error rather than deleting blindly. |
 | **Incremental merge** | SID-keyed incremental re-collection with **stale-edge expiry** (edges carry `first_seen`/`last_seen`). |
 | **Concurrent SMB** | The SMB pass is deliberately sequential (OPSEC); a bounded worker pool is the fast-mode follow-up. |
 | **Delegation collection** | `AllowedToDelegate` / `AllowedToAct` are imported but not yet collected natively. |
@@ -77,7 +93,6 @@ every gap is reported rather than faked. This page is the current boundary.
 - **Customised BloodHound CE frontend** options, with **stock-CE fallback** when the
   custom assets are absent.
 - Additional import dialects (SharpHound legacy, other exporters).
-- Query packs / canned attack-path reports surfaced in the UI.
 
 ## Non-goals
 

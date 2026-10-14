@@ -28,6 +28,7 @@ collector ──Graph JSON──▶ ingest ──▶ Store ──▶ Neo4j (Bloo
 | Install it and see something work in 60 seconds | **[Getting Started](Getting-Started)** |
 | Understand the design | **[How It Works](How-It-Works)** |
 | Learn the web UI | **[Web UI Guide](Web-UI-Guide)** |
+| Browse the offence library | **[Technique Library](Technique-Library)** |
 | Know what is safe / gated / logged | **[Operations & Hardening](Operations-and-Hardening)** |
 | Use the HTTP API | **[API Reference](API-Reference)** |
 | Run BloodHound Cypher against OmenHound data | **[Neo4j Schema & Attack Paths](Neo4j-Schema-and-Attack-Paths)** |
@@ -52,6 +53,7 @@ go install github.com/krazybeastx1/omenhound/cmd/omenhound@latest
 | **Ingestion API + UI** | `omenhound serve` | HTTP service that ingests graphs and serves a force-directed attack-path UI. |
 | **Abuse engine** | *(in the UI/API)* | For every edge, renders a copy-pasteable command from **real node properties**, plus OPSEC and Windows event IDs. |
 | **Gated credential ops** | *(off by default)* | Optional `unicodePwd` password change over LDAPS behind token + per-action approval + audit. |
+| **Attack-path analytics** | `omenhound serve` | Fourteen canned queries (Kerberoastable, AS-REP, DCSync, LAPS, delegation, AdminTo, high-value…) at `/api/v1/analytics` and the **Attack Paths** UI view — each result lists its evidence and flags missing data. |
 
 ## Screenshots
 
